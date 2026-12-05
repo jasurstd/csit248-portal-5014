@@ -93,5 +93,72 @@ function initRegistration() {
   }
 }
 
+
+const tableBody = document.getElementById("tableBody");
+if (tableBody) {
+  initBoard();
+}
+
+function initBoard() {
+  const name = new URLSearchParams(location.search).get("name") || "student";
+  document.getElementById("welcome").textContent = "Welcome, " + name;
+  document.getElementById("loadTime").textContent =
+    "Loaded at " + new Date().toLocaleTimeString();
+
+  document.getElementById("backBtn").addEventListener("click", () => {
+    history.back();
+  });
+
+  const status = document.getElementById("status");
+  let students = [];
+
+  (async () => {
+    try {
+      const res = await fetch("students.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      students = await res.json();
+      render(students);
+    } catch (err) {
+      status.textContent = "Could not load students: " + err.message;
+    }
+  })();
+
+  document.getElementById("sortSelect").addEventListener("change", (event) => {
+    const mode = event.target.value;
+    const copy = [...students];
+    if (mode === "name") {
+      copy.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      copy.sort((a, b) => b.marks - a.marks);
+    }
+    render(copy);
+  });
+
+  function grade(marks) {
+    if (marks < T) return "Fail";
+    if (marks >= 75) return "Distinction";
+    return "Pass";
+  }
+
+  function render(list) {
+    tableBody.textContent = "";
+    list.forEach((student) => {
+      const tr = document.createElement("tr");
+      const nameTd = document.createElement("td");
+      nameTd.textContent = student.name;
+      const marksTd = document.createElement("td");
+      marksTd.textContent = student.marks;
+      const cityTd = document.createElement("td");
+      cityTd.textContent = student.city;
+      const gradeTd = document.createElement("td");
+      gradeTd.textContent = grade(student.marks);
+      tr.append(nameTd, marksTd, cityTd, gradeTd);
+      tableBody.appendChild(tr);
+    });
+  }
+}
+
+
+
 // Last line of app.js logs the enrolment number
 console.log("5014");

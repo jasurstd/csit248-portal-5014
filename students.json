@@ -1,0 +1,8 @@
+[
+  { "name": "Abror Asadbekov",     "marks": 35, "city": "Samarkand" },
+  { "name": "Dilnoza Tokmetova", "marks": 78, "city": "Tashkent" },
+  { "name": "Saidmuhammad Saidaliyev",      "marks": 44, "city": "Bukhara" },
+  { "name": "Muhammad Toha Xafiziddinov",  "marks": 62, "city": "Khiva" },
+  { "name": "Lazizjon Azizjonov",   "marks": 91, "city": "Nukus" },
+  { "name": "Jasur Xamraxodjayev",           "marks": 40, "city": "Tashkent" }
+]

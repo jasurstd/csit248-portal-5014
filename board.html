@@ -1,11 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks Board</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <header>
+    <h1>My Student Portal — Marks Board</h1>
+    <p id="welcome"></p>
+    <p id="loadTime" class="hint"></p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="backBtn" type="button">← Back</button>
+      <label for="sortSelect">Sort by</label>
+      <select id="sortSelect">
+        <option value="name">Name A→Z</option>
+        <option value="marks">Marks highest first</option>
+      </select>
+    </div>
+
+    <p id="status" class="hint"></p>
+    <table id="marksTable">
+      <thead>
+        <tr><th>Name</th><th>Marks</th><th>City</th><th>Grade</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </main>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
